@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - AnimaBreak</title>
+  <style>
+    body { font-family: Arial; margin:0; background:#f5f5f5; }
+    header { background:#222; color:white; padding:20px; text-align:center; }
+    .container { max-width:600px; margin:auto; padding:20px; background:white; border-radius:10px; margin-top:20px; }
+    .btn { background:#0077cc; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer; margin-top:10px; width:100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Checkout</h1>
+  </header>
+
+  <div class="container">
+    <h3>Total Pembayaran: Rp <span id="total"></span></h3>
+    <p>Pilih metode pembayaran:</p>
+
+    <button class="btn" onclick="pay('DANA')">Bayar via DANA</button>
+    <button class="btn" onclick="pay('OVO')">Bayar via OVO</button>
+    <button class="btn" onclick="pay('GoPay')">Bayar via GoPay</button>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById("total").textContent = total.toLocaleString();
+
+    function pay(method) {
+      let number = "081575720488"; // Nomor e-wallet
+      alert(`Silakan transfer Rp ${total.toLocaleString()} ke ${method}: ${number}\nSetelah bayar, kirim bukti via WhatsApp admin.`);
+      window.open("https://wa.me/6285641875365?text=" + encodeURIComponent(
+        `Halo admin, saya ingin membeli:\n` +
+        cart.map(i => `- ${i.name} (Rp ${i.price.toLocaleString()})`).join("\n") +
+        `\nTotal: Rp ${total.toLocaleString()}\n\nSaya akan bayar via ${method}`
+      ));
+    }
+  </script>
+</body>
+</html>

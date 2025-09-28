@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Komik - AnimaBreak</title>
+  <style>
+    body { font-family: Arial; margin:0; background:#f5f5f5; }
+    header { background:#222; color:white; padding:20px; text-align:center; }
+    .container { max-width:1000px; margin:auto; padding:20px; }
+    .products { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+    .product { background:white; border-radius:10px; padding:20px; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    .product img { max-width:100%; border-radius:10px; }
+    .btn { background:#0077cc; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daftar Komik AnimaBreak</h1>
+    <a href="keranjang.html" style="color:white;">🛒 Lihat Keranjang</a>
+  </header>
+
+  <div class="container">
+    <div class="products">
+      <div class="product">
+        <img src="komik1.jpg" alt="Komik 1">
+        <h2>Shadow Realm</h2>
+        <p><b>Genre:</b> Fantasi, Aksi</p>
+        <p>Seorang remaja masuk ke dunia bayangan penuh monster dan sihir.</p>
+        <p><b>Harga:</b> Rp 25.000</p>
+        <button class="btn" onclick="addToCart('Shadow Realm', 25000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product">
+        <img src="komik2.jpg" alt="Komik 2">
+        <h2>Cyber Tokyo</h2>
+        <p><b>Genre:</b> Sci-Fi, Thriller</p>
+        <p>Kisah hacker muda melawan korporasi raksasa di masa depan.</p>
+        <p><b>Harga:</b> Rp 30.000</p>
+        <button class="btn" onclick="addToCart('Cyber Tokyo', 30000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product">
+        <img src="komik3.jpg" alt="Komik 3">
+        <h2>Love Cafe</h2>
+        <p><b>Genre:</b> Romantis, Slice of Life</p>
+        <p>Kisah cinta dan persahabatan di sebuah kafe kecil yang hangat.</p>
+        <p><b>Harga:</b> Rp 20.000</p>
+        <button class="btn" onclick="addToCart('Love Cafe', 20000)">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " ditambahkan ke keranjang!");
+    }
+  </script>
+</body>
+</html>
